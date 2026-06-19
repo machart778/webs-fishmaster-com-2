@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>捕鱼达人 · 简明指南与访问提醒</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f9fe;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1d2b36;
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0 3rem;
+        }
+
+        /* ---------- hero ---------- */
+        .hero {
+            background: linear-gradient(145deg, #0f2b3b 0%, #1c4e63 100%);
+            color: #eaf7fb;
+            border-radius: 2.5rem 2.5rem 2rem 2rem;
+            padding: 3.5rem 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 12px 28px -8px rgba(12, 45, 60, 0.25);
+            transition: padding 0.25s;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 span {
+            background: #2ec4b6;
+            color: #0a202b;
+            display: inline-block;
+            padding: 0 0.6rem;
+            border-radius: 40% 12% 30% 10%;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            opacity: 0.92;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: rgba(46, 196, 182, 0.2);
+            border-left: 4px solid #2ec4b6;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #c3edf0;
+        }
+
+        /* ---------- 网格卡片 ---------- */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2.8rem 0 3rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.8rem;
+            padding: 1.8rem 1.5rem 2rem;
+            box-shadow: 0 6px 16px -6px rgba(10, 45, 60, 0.08);
+            border: 1px solid #e2eff5;
+            transition: 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px -12px rgba(18, 84, 102, 0.18);
+            border-color: #a1d4df;
+        }
+
+        .card .icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.6rem;
+            display: inline-block;
+            background: #d7eef5;
+            width: 3rem;
+            height: 3rem;
+            line-height: 3rem;
+            text-align: center;
+            border-radius: 30% 70% 50% 50% / 30% 40% 60% 70%;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 0.6rem 0 0.5rem;
+            color: #0f3a47;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: #2c4c5a;
+        }
+
+        .card .badge {
+            display: inline-block;
+            background: #b4e2e9;
+            color: #08303e;
+            padding: 0.1rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.8rem;
+        }
+
+        /* ---------- 说明区 ---------- */
+        .explain-section {
+            background: #e6f3f9;
+            border-radius: 2rem;
+            padding: 2.5rem 2.2rem;
+            margin: 2.5rem 0;
+            border: 1px solid #b9d7e3;
+        }
+
+        .explain-section h2 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #073542;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .explain-section h2::before {
+            content: "🧭";
+            font-size: 2rem;
+        }
+
+        .explain-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .explain-item {
+            flex: 1 1 200px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(2px);
+            padding: 1.2rem 1.5rem;
+            border-radius: 1.6rem;
+            border-left: 5px solid #2ec4b6;
+        }
+
+        .explain-item strong {
+            display: block;
+            font-size: 1.1rem;
+            color: #0c3b4a;
+            margin-bottom: 0.25rem;
+        }
+
+        /* ---------- FAQ摘要 ---------- */
+        .faq-summary {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem 2.2rem 2.2rem;
+            margin: 2.2rem 0;
+            box-shadow: 0 4px 14px rgba(18, 69, 87, 0.06);
+        }
+
+        .faq-summary h2 {
+            font-size: 1.7rem;
+            color: #04303f;
+            margin-bottom: 1.3rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .faq-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #bfdae6;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item .q {
+            font-weight: 600;
+            color: #105566;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-item .a {
+            color: #2c5667;
+            font-size: 0.95rem;
+            padding-left: 0.2rem;
+        }
+
+        /* ---------- 底部链接 ---------- */
+        .bottom-links {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 2rem 1rem 0.8rem;
+            border-top: 1px solid #c5dde8;
+        }
+
+        .bottom-links a {
+            color: #157084;
+            text-decoration: none;
+            font-weight: 500;
+            background: #def0f6;
+            padding: 0.35rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 0.2rem 0.4rem;
+            transition: 0.15s;
+            font-size: 1.05rem;
+        }
+
+        .bottom-links a:hover {
+            background: #b7dfec;
+            color: #04323f;
+        }
+
+        .bottom-links .note {
+            margin-top: 1.4rem;
+            font-size: 0.9rem;
+            color: #3b687a;
+        }
+
+        /* ---------- 内嵌链接自然句子 ---------- */
+        .inline-link-area {
+            background: #f0f7fb;
+            border-radius: 1.6rem;
+            padding: 1.8rem 2rem;
+            margin: 1.8rem 0;
+            text-align: left;
+            font-size: 1.05rem;
+            border: 1px solid #b7d7e5;
+        }
+
+        .inline-link-area a {
+            color: #036b7a;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: #8ac4d3;
+        }
+
+        .inline-link-area a:hover {
+            color: #004c5b;
+            text-decoration-color: #1a8a9a;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 680px) {
+            .hero {
+                padding: 2.2rem 1.5rem;
+                border-radius: 2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .grid-cards {
+                gap: 1.2rem;
+            }
+            .card {
+                padding: 1.3rem;
+            }
+            .explain-section {
+                padding: 1.8rem 1.2rem;
+            }
+            .faq-summary {
+                padding: 1.5rem 1.2rem;
+            }
+            .bottom-links a {
+                padding: 0.3rem 1.2rem;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .card .icon {
+                width: 2.6rem;
+                height: 2.6rem;
+                line-height: 2.6rem;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- hero -->
+        <div class="hero">
+            <h1>简明指南 · <span>捕鱼达人</span> 访问提醒</h1>
+            <p>无论你是第一次接触，还是想更顺畅地访问 <a href="https://webs-fishmaster.com" style="color: #7be0d6; text-decoration: underline; text-underline-offset: 3px;">捕鱼达人</a> 网站，这里有一份轻量的方向指引与使用备忘。</p>
+            <div class="tagline">🧊 保持顺畅 · 留意环境 · 轻松漫游</div>
+        </div>
+
+        <!-- 优势区 / 网格卡片 -->
+        <div class="grid-cards">
+            <div class="card">
+                <div class="icon">🌊</div>
+                <h3>即时可用</h3>
+                <p>无需注册或额外工具，直接通过浏览器访问即可体验。站点保持基础兼容性，无论桌面端还是移动端都能正常显示。</p>
+                <span class="badge">零门槛</span>
+            </div>
+            <div class="card">
+                <div class="icon">🧩</div>
+                <h3>场景灵活</h3>
+                <p>日常休闲、短时放松、与朋友分享乐趣…… 捕鱼达人的页面设计适应多种使用场景，不强制特定操作流程。</p>
+                <span class="badge">自适应</span>
+            </div>
+            <div class="card">
+                <div class="icon">🔁</div>
+                <h3>访问提醒</h3>
+                <p>建议使用网络状况良好的环境，并留意浏览器地址栏的图标与协议标识，确保连接安全、内容正确。</p>
+                <span class="badge">安全提示</span>
+            </div>
+            <div class="card">
+                <div class="icon">🧭</div>
+                <h3>轻量导航</h3>
+                <p>页面结构清晰，主要入口与信息区域一目了然。你可以在站内快速找到想要的功能或资讯，无需频繁跳转。</p>
+                <span class="badge">不迷路</span>
+            </div>
+        </div>
+
+        <!-- 说明区：从简明指南与访问提醒的角度 -->
+        <div class="explain-section">
+            <h2>方向说明</h2>
+            <div class="explain-grid">
+                <div class="explain-item">
+                    <strong>📌 链接怎么用？</strong>
+                    点击页面中的 <a href="https://webs-fishmaster.com" style="color: #0b687b; font-weight: 600;">捕鱼达人</a> 即可直达目标网站。所有链接均指向同一地址，方便你随时返回。
+                </div>
+                <div class="explain-item">
+                    <strong>📌 访问前检查</strong>
+                    如果页面加载异常，可尝试刷新、切换网络或检查浏览器是否为最新版本。部分区域可能需要允许加载简单脚本。
+                </div>
+                <div class="explain-item">
+                    <strong>📌 内容基调</strong>
+                    所有描述均基于站点真实功能，不夸大、不诱导。本页仅提供介绍与提醒，帮助访客更从容地开始浏览。
+                </div>
+            </div>
+        </div>
+
+        <!-- 自然嵌入链接的句子区域 -->
+        <div class="inline-link-area">
+            🐟 如果你还在犹豫从何开始，不妨直接从 <a href="https://webs-fishmaster.com">捕鱼达人</a> 的主页看起 —— 那里汇集了基本介绍与常用入口，适合作为第一站。
+        </div>
+
+        <!-- FAQ摘要 -->
+        <div class="faq-summary">
+            <h2>❓ 常见疑问 · 摘要</h2>
+            <div class="faq-item">
+                <span class="q">▸ 是否需要安装软件或插件？</span>
+                <span class="a">不需要。捕鱼达人网站基于标准 Web 技术构建，使用现代浏览器打开即可，无需额外下载。</span>
+            </div>
+            <div class="faq-item">
+                <span class="q">▸ 移动端访问体验如何？</span>
+                <span class="a">页面具备响应式布局，在手机和平板上会自动调整排版与按钮尺寸，保持基本易用性。</span>
+            </div>
+            <div class="faq-item">
+                <span class="q">▸ 链接打不开或显示异常怎么办？</span>
+                <span class="a">请先确认网络连接是否正常，并检查网址是否正确（https://webs-fishmaster.com）。也可以尝试清除浏览器缓存或换一个网络环境。</span>
+            </div>
+            <div class="faq-item">
+                <span class="q">▸ 页面上有其他推荐链接吗？</span>
+                <span class="a">本页只有一个主要链接：<a href="https://webs-fishmaster.com" style="color: #036b7a; text-decoration: underline;">捕鱼达人</a>。站点内部可能包含更多导航，请自行探索。</span>
+            </div>
+        </div>
+
+        <!-- 底部链接 -->
+        <div class="bottom-links">
+            <a href="https://webs-fishmaster.com">捕鱼达人</a>
+            <div class="note">
+                ⚓ 本页仅为介绍与提醒，所有信息以 <a href="https://webs-fishmaster.com" style="color: #196e80;">捕鱼达人</a> 网站实际内容为准。<br>
+                保持轻松，留意环境，愉快浏览。
+            </div>
+        </div>
+    </div>
+</body>
+</html>
